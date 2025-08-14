@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independence Day Greetings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #FF9933, #FFFFFF, #138808);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+            color: #333;
+        }
+        
+        .ad-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 5px 0;
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .page {
+            width: 95%;
+            max-width: 500px;
+            background-color: transparent;
+            text-align: center;
+            position: relative;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .page.hidden {
+            display: none;
+        }
+        
+        h1 {
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 24px;
+            animation: fadeIn 1s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .reveal-btn {
+            background-color: #FF9933;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .reveal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-container {
+            width: 180px;
+            height: 180px;
+            margin: 10px auto;
+            border: 3px solid #FF9933;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .greeting {
+            margin: 10px 0;
+            font-size: 16px;
+            padding: 8px;
+            background-color: rgba(248, 248, 248, 0.7);
+            border-radius: 8px;
+            border-left: 4px solid #138808;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .name-input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px auto;
+            border: 2px solid #FF9933;
+            border-radius: 8px;
+            font-size: 14px;
+            display: block;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .share-section {
+            margin-top: 15px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .share-title {
+            color: #138808;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .share-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .share-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .whatsapp {
+            background-color: #25D366;
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #F77737, #FCAF45, #FFDC80);
+        }
+        
+        .gift-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+            background: linear-gradient(to right, #FF9933, #FF5733);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            width: 80%;
+            max-width: 280px;
+        }
+        
+        .gift-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gift-icon {
+            margin: 0 8px;
+            font-size: 18px;
+        }
+        
+        .emoji-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: float 5s infinite ease-in-out;
+            opacity: 0.9;
+            z-index: -1;
+        }
+        
+        .firecracker {
+            position: absolute;
+            font-size: 20px;
+            animation: explode 2s infinite ease-out;
+            opacity: 0;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(10deg);
+            }
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Ad -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '8b3567ad2cd261eb7e8c873e96bf3dfc',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/8b3567ad2cd261eb7e8c873e96bf3dfc/invoke.js"></script>
+    </div>
+
+    <!-- Emoji and Firecracker Background Elements -->
+    <div class="emoji-container" id="emojiContainer"></div>
+    
+    <!-- Page 1 - Landing Page -->
+    <div class="page" id="page1">
+        <h1>15 August Independence Day Message Waiting For You</h1>
+        <button class="reveal-btn" id="revealBtn">Click to Reveal</button>
+    </div>
+    
+    <!-- Page 2 - Greeting Page -->
+    <div class="page hidden" id="page2">
+        <h1 style="color: #8B4513;">Happy Independence Day</h1>
+        
+        <div class="video-container">
+            <video id="flagVideo" loop muted>
+                <source src="flag.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        
+        <div class="greeting" id="greetingText">Someone ki taraf se: aapko Happy Independence Day</div>
+        
+        <input type="text" class="name-input" id="nameInput" placeholder="Enter your name (optional)">
+        
+        <button class="gift-btn" onclick="window.open('https://amzn.to/46LzSlz', '_blank')">
+            <i class="fas fa-gift gift-icon"></i>
+            Independence Day Gift
+            <i class="fas fa-gift gift-icon"></i>
+        </button>
+        
+        <div class="share-section">
+            <div class="share-title">Share with Friends</div>
+            <div class="share-icons">
+                <div class="share-icon whatsapp" onclick="shareViaWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="share-icon instagram" onclick="shareViaInstagram()">
+                    <i class="fab fa-instagram"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Ad -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '9c2f37efed8234f56aeb11606ba6f0f2',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/9c2f37efed8234f56aeb11606ba6f0f2/invoke.js"></script>
+    </div>
+
+    <audio id="flagAudio" loop>
+        <source src="flag.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // DOM Elements
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const revealBtn = document.getElementById('revealBtn');
+        const nameInput = document.getElementById('nameInput');
+        const greetingText = document.getElementById('greetingText');
+        const flagVideo = document.getElementById('flagVideo');
+        const flagAudio = document.getElementById('flagAudio');
+        const emojiContainer = document.getElementById('emojiContainer');
+        
+        // Emojis for animation
+        const emojis = ['❤️', '🌺', '🌹', '🌎', '🎀', '🇮🇳', '🇮🇳', '🇮🇳'];
+        const firecrackers = ['🎆', '🎇', '✨', '🎉', '🎊'];
+        
+        // Create floating emojis and firecrackers
+        function createAnimations() {
+            emojiContainer.innerHTML = '';
+            
+            // Create emojis (15 total)
+            for (let i = 0; i < 15; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = `${Math.random() * 100}%`;
+                emoji.style.top = `${Math.random() * 100}%`;
+                emoji.style.animationDuration = `${4 + Math.random() * 8}s`;
+                emoji.style.animationDelay = `${Math.random() * 3}s`;
+                emojiContainer.appendChild(emoji);
+            }
+            
+            // Create firecrackers (10 total)
+            for (let i = 0; i < 10; i++) {
+                const firecracker = document.createElement('div');
+                firecracker.className = 'firecracker';
+                firecracker.textContent = firecrackers[Math.floor(Math.random() * firecrackers.length)];
+                firecracker.style.left = `${Math.random() * 100}%`;
+                firecracker.style.bottom = '0';
+                firecracker.style.animationDuration = `${2 + Math.random() * 3}s`;
+                firecracker.style.animationDelay = `${Math.random() * 5}s`;
+                emojiContainer.appendChild(firecracker);
+            }
+        }
+        
+        // Get URL parameters
+        function getUrlParameter(name) {
+            name = name.replace(/[[]/, '\\[').replace(/[\]]/, '\\]');
+            const regex = new RegExp(`[\\?&]${name}=([^&#]*)`);
+            const results = regex.exec(location.search);
+            return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+        }
+        
+        // Check for sender name in URL
+        const senderName = getUrlParameter('sender');
+        
+        // Initialize page
+        function initPage() {
+            createAnimations();
+            
+            if (senderName) {
+                // If coming from a shared link with sender name
+                greetingText.textContent = `${senderName} ki taraf se: aapko Happy Independence Day`;
+                nameInput.placeholder = `Enter your name (optional) - Shared by ${senderName}`;
+            }
+            
+            // Set up reveal button
+            revealBtn.addEventListener('click', () => {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+                
+                // Play video and audio
+                flagVideo.play();
+                flagAudio.play().catch(e => console.log("Autoplay prevented:", e));
+                
+                // Force play when user interacts
+                document.body.addEventListener('click', () => {
+                    flagAudio.play().catch(e => console.log("Audio play error:", e));
+                }, { once: true });
+            });
+            
+            // Update greeting when name is entered
+            nameInput.addEventListener('input', () => {
+                if (nameInput.value.trim()) {
+                    greetingText.textContent = `${nameInput.value.trim()} ki taraf se: aapko Happy Independence Day`;
+                } else {
+                    greetingText.textContent = `Someone ki taraf se: aapko Happy Independence Day`;
+                }
+            });
+        }
+        
+        // Share via WhatsApp
+        function shareViaWhatsApp() {
+            const name = nameInput.value.trim();
+            let message = "Check out this Independence Day greeting!";
+            let url = window.location.href.split('?')[0];
+            
+            if (name) {
+                message = `${name} ki taraf se: aapko Happy Independence Day!`;
+                url += `?sender=${encodeURIComponent(name)}`;
+            }
+            
+            window.open(`whatsapp://send?text=${encodeURIComponent(message + '\n\n' + url)}`, '_blank');
+        }
+        
+        // Share via Instagram
+        function shareViaInstagram() {
+            const name = nameInput.value.trim();
+            let message = "Check out this Independence Day greeting!";
+            let url = window.location.href.split('?')[0];
+            
+            if (name) {
+                message = `${name} ki taraf se: aapko Happy Independence Day!`;
+                url += `?sender=${encodeURIComponent(name)}`;
+            }
+            
+            // Instagram doesn't support direct message sharing, so we'll open the app
+            window.open(`instagram://app`, '_blank');
+            
+            // Fallback - copy to clipboard
+            navigator.clipboard.writeText(`${message}\n\n${url}`).then(() => {
+                alert("Link copied to clipboard! You can paste it in Instagram");
+            });
+        }
+        
+        // Initialize the page when loaded
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
